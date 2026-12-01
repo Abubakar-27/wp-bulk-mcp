@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wp-bulk-mcp"
+version = "1.0.0"
+description = "Publish and manage WordPress content in bulk from Claude Code, OpenCode, and Cursor"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "DotXeven" }]
+keywords = ["mcp", "wordpress", "fastmcp", "bulk-publish", "ai-agent"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "fastmcp>=3.0,<4",
+    "httpx>=0.27,<1",
+    "pydantic>=2.7,<3",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.23,<2",
+]
+
+[project.scripts]
+wp-bulk-mcp = "wp_bulk_mcp:main"
+
+[project.urls]
+Homepage = "https://dotxeven.com"
+Repository = "https://dotxeven.com"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
